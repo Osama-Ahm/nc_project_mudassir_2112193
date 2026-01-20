@@ -1,0 +1,12 @@
+{
+  "name": "nc_project",
+  "version": "1.0.0",
+  "description": "Numerical Computing Calculator",
+  "main": "script.js",
+  "scripts": {
+     "start": "python -m http.server 8000",
+     "dev": "python -m http.server 8000"
+  },
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Numerical Computing Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            startup: {
+                ready: () => {
+                    console.log('MathJax is loaded and ready');
+                    MathJax.startup.defaultReady();
+                }
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header style="display: flex; align-items: center; justify-content: space-between;">
+            <div style="text-align: left; min-width: 220px;">
+                <span style="font-size: 1.1rem; font-weight: 600; color: #00796b;">Muhammad Mudassir<br>2112193</span>
+            </div>
+            <div style="flex: 1; text-align: center;">
+                <h1 style="margin-bottom: 10px;">Numerical Computing Calculator</h1>
+                <p style="font-size: 1.1rem; opacity: 0.9; font-weight: 300;">Step-by-step solutions for numerical methods</p>
+            </div>
+        </header>
+
+        <nav class="method-selector">
+            <button class="method-btn active" data-method="lagrange">Lagrange Interpolation</button>
+            <button class="method-btn" data-method="newton">Newton's Method</button>
+            <button class="method-btn" data-method="gauss-seidel">Gauss-Seidel Method</button>
+            <button class="method-btn" data-method="integration">Numerical Integration</button>
+        </nav>
+
+        <main class="calculator-section">
+            <!-- Lagrange Interpolation -->
+            <div id="lagrange" class="method-panel active">
+                <h2>Lagrange Interpolation</h2>
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="lagrange-points">Number of Data Points:</label>
+                        <input type="number" id="lagrange-points" min="2" max="10" value="3">
+                        <button onclick="generateLagrangeInputs()">Generate Inputs</button>
+                    </div>
+                    
+                    <div id="lagrange-data-inputs"></div>
+                    
+                    <div class="input-group">
+                        <label for="lagrange-x">Value to interpolate (x):</label>
+                        <input type="number" id="lagrange-x" step="any" placeholder="Enter x value">
+                    </div>
+                    
+                    <button class="calculate-btn" onclick="calculateLagrange()">Calculate</button>
+                </div>
+                
+                <div id="lagrange-solution" class="solution-section"></div>
+            </div>
+
+            <!-- Newton's Method -->
+            <div id="newton" class="method-panel">
+                <h2>Newton's Method</h2>
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="newton-function">Function f(x):</label>
+                        <input type="text" id="newton-function" placeholder="e.g., x^3 - 2*x - 5">
+                        <small>Use ^ for power, * for multiplication. Derivative will be calculated automatically.</small>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="newton-initial">Initial guess (x₀):</label>
+                        <input type="number" id="newton-initial" step="any" placeholder="Enter initial value">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="newton-tolerance">Tolerance:</label>
+                        <input type="number" id="newton-tolerance" step="any" value="0.0001" placeholder="0.0001">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="newton-max-iterations">Maximum iterations:</label>
+                        <input type="number" id="newton-max-iterations" value="50" min="1" max="1000">
+                    </div>
+                    
+                    <button class="calculate-btn" onclick="calculateNewton()">Calculate</button>
+                </div>
+                
+                <div id="newton-solution" class="solution-section"></div>
+            </div>
+
+            <!-- Gauss-Seidel Method -->
+            <div id="gauss-seidel" class="method-panel">
+                <h2>Gauss-Seidel Method</h2>
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="gauss-size">Matrix size (n×n):</label>
+                        <input type="number" id="gauss-size" min="2" max="6" value="3">
+                        <button onclick="generateGaussInputs()">Generate Matrix</button>
+                    </div>
+                    
+                    <div id="gauss-matrix-inputs"></div>
+                    
+                    <div class="input-group">
+                        <label for="gauss-tolerance">Tolerance:</label>
+                        <input type="number" id="gauss-tolerance" step="any" value="0.0001">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="gauss-max-iterations">Maximum iterations:</label>
+                        <input type="number" id="gauss-max-iterations" value="50" min="1" max="1000">
+                    </div>
+                    
+                    <button class="calculate-btn" onclick="calculateGaussSeidel()">Calculate</button>
+                </div>
+                
+                <div id="gauss-solution" class="solution-section"></div>
+            </div>
+
+            <!-- Numerical Integration -->
+            <div id="integration" class="method-panel">
+                <h2>Numerical Integration</h2>
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="integration-method">Integration Method:</label>
+                        <select id="integration-method">
+                            <option value="trapezoidal">Trapezoidal Rule</option>
+                            <option value="simpson13">Simpson's 1/3 Rule</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="integration-function">Function f(x):</label>
+                        <input type="text" id="integration-function" placeholder="e.g., x^2 + 3*x + 1">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="integration-lower">Lower limit (a):</label>
+                        <input type="number" id="integration-lower" step="any" placeholder="Lower bound">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="integration-upper">Upper limit (b):</label>
+                        <input type="number" id="integration-upper" step="any" placeholder="Upper bound">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="integration-intervals">Number of intervals (n):</label>
+                        <input type="number" id="integration-intervals" min="1" value="10">
+                        <small>For Simpson's 1/3, n must be even</small>
+                    </div>
+                    
+                    <button class="calculate-btn" onclick="calculateIntegration()">Calculate</button>
+                </div>
+                
+                <div id="integration-solution" class="solution-section"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
